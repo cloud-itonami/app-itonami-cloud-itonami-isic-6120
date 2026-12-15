@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6120
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communitymobilenetworkops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6120")
+  (:iri-base "https://itonami.cloud/ns/community-mobile-network-ops#")
+
+  (class :community-mobile-network-ops/SubscriberLine
+    (:extends [:kotoba/Resource])
+    (:implements [:community-mobile-network-ops/DomainGovernedArtifact])
+    (:primary-key :community-mobile-network-ops/entityId)
+    (:required [:community-mobile-network-ops/entityId :community-mobile-network-ops/msisdn :community-mobile-network-ops/intakeTimestamp :community-mobile-network-ops/identityVerified :community-mobile-network-ops/serviceTier :community-mobile-network-ops/suspensionReason])
+    (:invariant "A BaseStation may only be active if its associated SpectrumLicense has disputeOpen=false and expiryDate is in the future.")
+    (:meaning "Invariant enforcer ensuring no base station operates under an expired or disputed spectrum license."))
+
+  (class :community-mobile-network-ops/SpectrumLicense
+    (:extends [:kotoba/Resource])
+    (:implements [:community-mobile-network-ops/DomainGovernedArtifact])
+    (:primary-key :community-mobile-network-ops/entityId)
+    (:required [:community-mobile-network-ops/entityId :community-mobile-network-ops/licenseId :community-mobile-network-ops/frequencyBand :community-mobile-network-ops/issuanceDate :community-mobile-network-ops/expiryDate :community-mobile-network-ops/disputeOpen])
+    (:invariant "A SubscriberLine cannot receive a provision-msisdn action unless identityVerified=true.")
+    (:meaning "Pre-condition gate preventing MSISDN provisioning until identity verification is complete."))
+
+  (class :community-mobile-network-ops/BaseStation
+    (:extends [:kotoba/Resource])
+    (:implements [:community-mobile-network-ops/DomainGovernedArtifact])
+    (:primary-key :community-mobile-network-ops/entityId)
+    (:required [:community-mobile-network-ops/entityId :community-mobile-network-ops/siteCode :community-mobile-network-ops/latitude :community-mobile-network-ops/longitude :community-mobile-network-ops/commissionedDate :community-mobile-network-ops/active])
+    (:invariant "AuditLedgerEntry entries are append-only; no action may modify an existing entry's payloadHash or recordedAt.")
+    (:meaning "Append-only constraint ensuring audit records are never modified or deleted."))
+
+  (class :community-mobile-network-ops/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:community-mobile-network-ops/DomainGovernedArtifact])
+    (:primary-key :community-mobile-network-ops/entityId)
+    (:required [:community-mobile-network-ops/entityId :community-mobile-network-ops/decisionId :community-mobile-network-ops/outcome :community-mobile-network-ops/rationale :community-mobile-network-ops/decidedAt :community-mobile-network-ops/requiresApproval])
+    (:invariant "If a GovernanceDecision has requiresApproval=true, the pipeline must enter the request-approval phase before commit.")
+    (:meaning "Interrupt mechanism that pauses the pipeline when a decision requires human approval."))
+
+  (class :community-mobile-network-ops/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-mobile-network-ops/DomainGovernedArtifact])
+    (:primary-key :community-mobile-network-ops/entityId)
+    (:required [:community-mobile-network-ops/entityId :community-mobile-network-ops/entryId :community-mobile-network-ops/eventType :community-mobile-network-ops/payloadHash :community-mobile-network-ops/recordedAt :community-mobile-network-ops/actorId])
+    (:invariant "NetworkPhase entries must have strictly increasing sequenceOrder values, and no phase may execute before its predecessor completes.")
+    (:meaning "Ensures the StateGraph pipeline executes phases in defined order without skipping."))
+
+  (class :community-mobile-network-ops/NetworkPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:community-mobile-network-ops/DomainGovernedArtifact])
+    (:primary-key :community-mobile-network-ops/entityId)
+    (:required [:community-mobile-network-ops/entityId :community-mobile-network-ops/phaseName :community-mobile-network-ops/sequenceOrder :community-mobile-network-ops/interruptible :community-mobile-network-ops/lastExecutedAt :community-mobile-network-ops/superstepCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A named phase in the StateGraph execution pipeline (intake, advise, govern, decide, commit, hold, request-approval)."))
+
+  (relation :community-mobile-network-ops/subscriberLineHasGovernanceDecision
+    (:from :community-mobile-network-ops/SubscriberLine)
+    (:to :community-mobile-network-ops/GovernanceDecision)
+    (:foreign-key :community-mobile-network-ops/entityId))
+
+  (relation :community-mobile-network-ops/spectrumLicenseCoversBaseStation
+    (:from :community-mobile-network-ops/SpectrumLicense)
+    (:to :community-mobile-network-ops/BaseStation)
+    (:foreign-key :community-mobile-network-ops/entityId))
+
+  (relation :community-mobile-network-ops/governanceDecisionRecordedInLedger
+    (:from :community-mobile-network-ops/GovernanceDecision)
+    (:to :community-mobile-network-ops/AuditLedgerEntry)
+    (:foreign-key :community-mobile-network-ops/entityId))
+
+  (relation :community-mobile-network-ops/networkPhaseContainsGovernanceDecision
+    (:from :community-mobile-network-ops/NetworkPhase)
+    (:to :community-mobile-network-ops/GovernanceDecision)
+    (:foreign-key :community-mobile-network-ops/entityId))
+
+  (relation :community-mobile-network-ops/subscriberLineProvisionedOnBaseStation
+    (:from :community-mobile-network-ops/SubscriberLine)
+    (:to :community-mobile-network-ops/BaseStation)
+    (:foreign-key :community-mobile-network-ops/entityId))
+
+  (action :community-mobile-network-ops/provision-msisdn
+    (:target :community-mobile-network-ops/SubscriberLine)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a new MSISDN to a subscriber line after identity verification passes and governance decision is approve."))
+
+  (action :community-mobile-network-ops/suspend-subscriber-line
+    (:target :community-mobile-network-ops/SubscriberLine)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Suspends an active subscriber line with a recorded reason code, triggered by governance hold or regulatory action."))
+
+  (action :community-mobile-network-ops/open-spectrum-dispute
+    (:target :community-mobile-network-ops/SpectrumLicense)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a spectrum license as having an open dispute, halting new base station deployments under that license."))
+
+  (action :community-mobile-network-ops/commit-governance-decision
+    (:target :community-mobile-network-ops/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes a governance decision by appending it to the audit ledger and transitioning the pipeline to commit state."))
+
+  (action :community-mobile-network-ops/commission-base-station
+    (:target :community-mobile-network-ops/BaseStation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a base station as commissioned and active, linking it to its governing spectrum license."))
+
+)

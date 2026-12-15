@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-612-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6120",
+  "ontologySha256": "b704cd37c87c96060cc17401d2b31afcd2bd590dc7dd7c2629e45464f97b08e6",
+  "ontologyMetadataSha256": "4afd72e6d94e74e6cfe70755e84ff4e5ad57c394f138f253fb08ef1fb4d7f738",
+  "sdkTreeSha256": "2b55406dd33c18fdc28886e52320ca6ce1a9832b629cd2f51f88168b9070b3ee",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8fa2fab5b904f9f5a52d3b6fa326ca9017340cb26ccc77dc353b191cb0030a83"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "22e03394901fcf0680f0e407ee4ad209130a25682634efe6f967b707a6dedaac"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b58ed326df1af9e1092a3f276e83db90bc5d93ee52c04b8b480def963ebfefc8"
+    },
+    {
+      "path": "sdk/ontology/actions/commissionBaseStation.ts",
+      "sha256": "45e1d39beccd861ab7b58240957b3d48db1efb6907b8766094972151a8c5eb47"
+    },
+    {
+      "path": "sdk/ontology/actions/commitGovernanceDecision.ts",
+      "sha256": "9a943ef8b17aade171ba944b8a648be936cace04098d1907f2e22bb9b9f87f31"
+    },
+    {
+      "path": "sdk/ontology/actions/openSpectrumDispute.ts",
+      "sha256": "f6da8b73aec9650502c0934768a26db7f41007363b5935eac27e5fbcbc1ec6e1"
+    },
+    {
+      "path": "sdk/ontology/actions/provisionMsisdn.ts",
+      "sha256": "69c9fedf22fc73d0e2a408a1734d2910ec6d2babba90f6e752d81b6fa8a7cf11"
+    },
+    {
+      "path": "sdk/ontology/actions/suspendSubscriberLine.ts",
+      "sha256": "f240ab3a5031387ba230f94779b4219646283b349ac99aff8123fd5c675113ad"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "be274609bcfe762fbdbd08230129ae8dc40909be50a05cccfd0423c0d1d0a5a0"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "0474e02df0172da2c266fbaebc0945f107e84dce0ec943293b3a9dca4ee86b6a"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "21cc4e0652c0d643c432d694a2462b7b9137ee2955618c3d0ba7a729a29fcb0f"
+    },
+    {
+      "path": "sdk/ontology/objects/BaseStation.ts",
+      "sha256": "61fd6c2575c2bbbfdca2033bfb90b3c4ee3a4b6663c5b9c09768a3c3ed1929a8"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "538883a4f7bc8bdc746b7658f77addfbdf7326dd7cc81a02ca0c31b832cef446"
+    },
+    {
+      "path": "sdk/ontology/objects/NetworkPhase.ts",
+      "sha256": "0507711d9802d480580771fbd1ef1eb74de9243f2c9b5ba0564cd44831cde0ee"
+    },
+    {
+      "path": "sdk/ontology/objects/SpectrumLicense.ts",
+      "sha256": "a91e2db7f35e4f52ea75b14d4331bab06c5af0a69839124f09ca0f417eabc92c"
+    },
+    {
+      "path": "sdk/ontology/objects/SubscriberLine.ts",
+      "sha256": "ede3476e05bb11494bad8ae9f29a18fa6ac26f292096fc37afbe8c151b0cada1"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
