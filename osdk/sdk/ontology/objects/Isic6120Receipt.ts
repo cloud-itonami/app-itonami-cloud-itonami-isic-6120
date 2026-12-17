@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SpectrumLicense } from './SpectrumLicense.js';
-import type { SubscriberLine } from './SubscriberLine.js';
+import type { Isic6120SchemeEntry } from './Isic6120SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BaseStation {
+export namespace Isic6120Receipt {
   export type PropertyKeys =
-    | 'active'
-    | 'commissionedDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'latitude'
-    | 'longitude'
-    | 'siteCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly spectrumLicense: $SingleLinkAccessor<SpectrumLicense>;
-    readonly subscriberLine: $SingleLinkAccessor<SubscriberLine>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6120SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly active: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CommissionedDate'
-     */
-    readonly commissionedDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +58,6 @@ export namespace BaseStation {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,21 +70,39 @@ export namespace BaseStation {
     /**
      *   property status: active
      *
-     *   display name: 'Latitude'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly latitude: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Longitude'
+     *   display name: 'ReceiptId'
      */
-    readonly longitude: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SiteCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace BaseStation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BaseStation, BaseStation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6120Receipt, Isic6120Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BaseStation.Props = keyof BaseStation.Props,
-  > = $Osdk.Instance<BaseStation, OPTIONS, K>;
+    K extends keyof Isic6120Receipt.Props = keyof Isic6120Receipt.Props,
+  > = $Osdk.Instance<Isic6120Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BaseStation.Props = keyof BaseStation.Props,
+    K extends keyof Isic6120Receipt.Props = keyof Isic6120Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BaseStation extends $ObjectTypeDefinition {
+export interface Isic6120Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BaseStation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6120Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BaseStation.ObjectSet;
-    props: BaseStation.Props;
-    linksType: BaseStation.Links;
-    strictProps: BaseStation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'BaseStation';
-    description: 'A physical radio access network node (cell tower or base station) operated by the mobile network operator.';
-    displayName: 'Base Station';
+    objectSet: Isic6120Receipt.ObjectSet;
+    props: Isic6120Receipt.Props;
+    linksType: Isic6120Receipt.Links;
+    strictProps: Isic6120Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6120Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6120.';
+    displayName: 'ISIC-6120 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,24 @@ export interface BaseStation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      spectrumLicense: $ObjectMetadata.Link<SpectrumLicense, false>;
-      subscriberLine: $ObjectMetadata.Link<SubscriberLine, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic6120SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'CanonicalTargetId'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CommissionedDate'
-       */
-      commissionedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +193,6 @@ export interface BaseStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +205,39 @@ export interface BaseStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Latitude'
+       *   display name: 'OntologyVerificationState'
        */
-      latitude: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Longitude'
+       *   display name: 'ReceiptId'
        */
-      longitude: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface BaseStation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.BaseStation';
+    rid: 'ri.Isic6120Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BaseStation = {
+export const Isic6120Receipt = {
   type: 'object',
-  apiName: 'BaseStation',
+  apiName: 'Isic6120Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BaseStation',
+    rid: 'ri.Isic6120Receipt',
   },
-} satisfies BaseStation & { internalDoNotUseMetadata: { rid: string } } as BaseStation;
+} satisfies Isic6120Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6120Receipt;
