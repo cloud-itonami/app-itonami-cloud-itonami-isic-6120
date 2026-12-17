@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { BaseStation } from './objects/BaseStation.js';
-export { GovernanceDecision } from './objects/GovernanceDecision.js';
-export { NetworkPhase } from './objects/NetworkPhase.js';
-export { SpectrumLicense } from './objects/SpectrumLicense.js';
-export { SubscriberLine } from './objects/SubscriberLine.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic6120ConceptNode } from './objects/Isic6120ConceptNode.js';
+export { Isic6120CrosswalkEdge } from './objects/Isic6120CrosswalkEdge.js';
+export { Isic6120Receipt } from './objects/Isic6120Receipt.js';
+export { Isic6120SchemeEntry } from './objects/Isic6120SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

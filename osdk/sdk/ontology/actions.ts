@@ -1,5 +1,3 @@
-export { commissionBaseStation } from './actions/commissionBaseStation.js';
-export { commitGovernanceDecision } from './actions/commitGovernanceDecision.js';
-export { openSpectrumDispute } from './actions/openSpectrumDispute.js';
-export { provisionMsisdn } from './actions/provisionMsisdn.js';
-export { suspendSubscriberLine } from './actions/suspendSubscriberLine.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
